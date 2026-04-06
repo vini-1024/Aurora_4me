@@ -1,8 +1,7 @@
 package Game;
 
-import Engine.Game_E;
 import UI.Main_window_game;
-import UI.Research_window;
+
 
 public class Research_lab {
     public static void research(Techs sele) {
