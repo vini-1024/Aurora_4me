@@ -7,26 +7,23 @@ import galaxy.Planet;
 
 import javax.swing.*;
 
-public class colony {
+public class Colony {
     public int mines_deu;
     public int mines_ura;
     public int mines_coal;
-    public int deu;
-    public int ura_238;
+    public int deu = 10000;
+    public int ura_238 = 10000;
     public int centrifuge;
-    public int ura_235;
+    public int ura_235 = 10000;
     public int factory_fuel;
     public int fuel;
     public int money;
-    public int energy;
-    public int energy_spenders;
     public int coal;
-    public int generators;
-    public int research_lab;
+    public int research_lab = 100;
     public int research_points;
     public Planet staying_planet;
 
-    public colony(int mine_deu, int mine_ura, Planet sta, int mine_coal, int centrifuge_ini, int money_ini) {
+    public Colony(int mine_deu, int mine_ura, Planet sta, int mine_coal, int centrifuge_ini, int money_ini) {
         this.mines_deu = mine_deu;
         this.mines_ura = mine_ura;
         this.staying_planet = sta;
@@ -93,7 +90,7 @@ public class colony {
     }
 
     public boolean mines_deu_con_cons(int mines_deu_plus) {
-        if (money >= 10000 * mines_deu_plus) {
+        if (money >= 1000 * mines_deu_plus) {
             money -= 1000 * mines_deu_plus;
             Main_window_game.update_passtime();
             return true;
@@ -108,7 +105,7 @@ public class colony {
     }
 
     public boolean mines_ura_con_cons(int mines_ura_plus) {
-        if (money >= 10000 * mines_ura_plus) {
+        if (money >= 1000 * mines_ura_plus) {
             money -= 1000 * mines_ura_plus;
             Main_window_game.update_passtime();
             return true;
@@ -153,42 +150,18 @@ public class colony {
         money += staying_planet.poppl * 1000;
     }
 
-    public void gena_const() {
-        if (staying_planet.poppl >= 50 && money >= 5000 && deu >= 400) {
-            money -= 5000;
-            deu -= 400;
-            generators += 1;
-            Production_window.update_Pro();
-        } else {
-            JOptionPane.showMessageDialog(
-                    null,
-                    "You don´t have the necessary materials",
-                    "Error",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
-        }
-    }
-
-    public void energy_mak() {
-        if (coal >= 100) {
-            energy = (int) (generators * Math.cos(20)) - (energy_spenders);
-            coal -= 100;
-            Main_window_game.update_passtime();
-        }
-    }
-
     public void research_lab_con() {
-        if (money >= 3000) {
-            money -= 3000;
             research_lab += 1;
             Production_window.update_Pro();
+    }
+
+    public boolean research_lab_con_cons(int research_lab_plus) {
+        if (money >= 3000 * research_lab_plus) {
+            money -= 3000 * research_lab_plus;
+            Main_window_game.update_passtime();
+            return true;
         } else {
-            JOptionPane.showMessageDialog(
-                    null,
-                    "You don´t have the necessary materials",
-                    "Error",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
+            return false;
         }
     }
 
@@ -196,7 +169,9 @@ public class colony {
         if (deu >= 100 && research_lab >= 1 && ura_235 >= 100) {
             deu -= 100;
             ura_235 -= 100;
-            research_points += research_lab * 200;
+            research_points += research_lab * 20;
+            System.out.println(research_points);
+            Main_window_game.update_passtime();
         }
     }
 

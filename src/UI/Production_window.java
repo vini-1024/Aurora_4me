@@ -114,24 +114,25 @@ public class Production_window extends JFrame implements ActionListener {
                 }
             }
             if (!alreadyQueued_deu_const) {
-                String deu_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?");
+                String deu_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?\n(1000 money per building)");
+                if (deu_result_str != null) {
+                    int deu_result_int = Integer.parseInt(deu_result_str);
 
-                int deu_result_int = Integer.parseInt(deu_result_str);
+                    if (Main.colony_pl.mines_deu_con_cons(deu_result_int)) {
 
-                if (Main.colony_pl.mines_deu_con_cons(deu_result_int)) {
+                        Game_E st = new Game_E(Main.current_t, 50, () -> Main.colony_pl.mines_deu_con(deu_result_int), "const_mine_deu");
+                        EventsHandleing.events.add(st);
+                        System.out.println("construction started");
 
-                    Game_E st = new Game_E(Main.current_t, 50, () -> Main.colony_pl.mines_deu_con(deu_result_int), "const_mine_deu");
-                    EventsHandleing.events.add(st);
-                    System.out.println("construction started");
+                    } else if (!Main.colony_pl.mines_deu_con_cons(deu_result_int)) {
 
-                } else if (!Main.colony_pl.mines_deu_con_cons(deu_result_int)) {
-
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "You don´t have the necessary materials",
-                            "Error",
-                            JOptionPane.INFORMATION_MESSAGE
-                    );
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "You don´t have the necessary materials",
+                                "Error",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                    }
                 }
             }
 
@@ -144,20 +145,21 @@ public class Production_window extends JFrame implements ActionListener {
                 }
             }
             if (!alreadyQueued_ura_const) {
-                String ura_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?");
-
-                int ura_result_int = Integer.parseInt(ura_result_str);
-                if (Main.colony_pl.mines_ura_con_cons(ura_result_int)) {
-                    Game_E st = new Game_E(Main.current_t, 50, () -> Main.colony_pl.mines_ura_con(ura_result_int), "const_mine_ura");
-                    EventsHandleing.events.add(st);
-                    System.out.println("construction started");
-                } else if (!Main.colony_pl.mines_ura_con_cons(ura_result_int)) {
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "You don´t have the necessary materials",
-                            "Error",
-                            JOptionPane.INFORMATION_MESSAGE
-                    );
+                String ura_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?\n(1000 money per building)");
+                if (ura_result_str != null) {
+                    int ura_result_int = Integer.parseInt(ura_result_str);
+                    if (Main.colony_pl.mines_ura_con_cons(ura_result_int)) {
+                        Game_E st = new Game_E(Main.current_t, 50, () -> Main.colony_pl.mines_ura_con(ura_result_int), "const_mine_ura");
+                        EventsHandleing.events.add(st);
+                        System.out.println("construction started");
+                    } else if (!Main.colony_pl.mines_ura_con_cons(ura_result_int)) {
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "You don´t have the necessary materials",
+                                "Error",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                    }
                 }
             }
         } else if (e.getSource()==centri_const) {
@@ -169,22 +171,23 @@ public class Production_window extends JFrame implements ActionListener {
                 }
             }
             if (!alreadyQueued) {
-                String centri_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?");
+                String centri_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?\n(10000 money and 1000 deuterium per building)");
+                if (centri_result_str != null) {
+                    int centri_result_int = Integer.parseInt(centri_result_str);
 
-                int centri_result_int = Integer.parseInt(centri_result_str);
+                    if (Main.colony_pl.centri_con_cons(centri_result_int)) {
+                        Game_E st = new Game_E(Main.current_t, 80, () -> Main.colony_pl.centri_con(centri_result_int), "const_centri");
+                        EventsHandleing.events.add(st);
+                        System.out.println("const_centri started");
 
-                if (Main.colony_pl.centri_con_cons(centri_result_int)) {
-                    Game_E st = new Game_E(Main.current_t, 80, () -> Main.colony_pl.centri_con(centri_result_int), "const_centri");
-                    EventsHandleing.events.add(st);
-                    System.out.println("const_centri started");
-
-                } else if (!Main.colony_pl.centri_con_cons(centri_result_int)) {
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "You don´t have the necessary materials",
-                            "Error",
-                            JOptionPane.INFORMATION_MESSAGE
-                    );
+                    } else if (!Main.colony_pl.centri_con_cons(centri_result_int)) {
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "You don´t have the necessary materials",
+                                "Error",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                    }
                 }
             }
         } else if (e.getSource()==fuel_const) {
@@ -196,18 +199,19 @@ public class Production_window extends JFrame implements ActionListener {
                 }
             }
             if (!alreadyQueued) {
-                String fuel_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?");
-
-                int fuel_result_int = Integer.parseInt(fuel_result_str);
-                if (Main.colony_pl.fuel_fac_con_cons(fuel_result_int)) {
-                    Game_E st = new Game_E(Main.current_t, 140, () -> Main.colony_pl.fuel_fac_con(fuel_result_int), "const_fuel");
-                } else if (!Main.colony_pl.fuel_fac_con_cons(fuel_result_int)) {
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "You don´t have the necessary materials",
-                            "Error",
-                            JOptionPane.INFORMATION_MESSAGE
-                    );
+                String fuel_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?\n(3000 deuterium, 3000 money and 500 uranium-235 per building)");
+                if (fuel_result_str != null) {
+                    int fuel_result_int = Integer.parseInt(fuel_result_str);
+                    if (Main.colony_pl.fuel_fac_con_cons(fuel_result_int)) {
+                        Game_E st = new Game_E(Main.current_t, 140, () -> Main.colony_pl.fuel_fac_con(fuel_result_int), "const_fuel");
+                    } else if (!Main.colony_pl.fuel_fac_con_cons(fuel_result_int)) {
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "You don´t have the necessary materials",
+                                "Error",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                    }
                 }
             }
         } else if (e.getSource()==coal_const) {
@@ -220,20 +224,21 @@ public class Production_window extends JFrame implements ActionListener {
                 }
             }
             if (!alreadyQueued) {
-                String coal_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?");
-
-                int coal_result_int = Integer.parseInt(coal_result_str);
-                if (Main.colony_pl.mines_coal_con_cons(coal_result_int)) {
-                    Game_E st = new Game_E(Main.current_t, 80, () -> Main.colony_pl.mines_coal_con(coal_result_int), "const_coal");
-                    EventsHandleing.events.add(st);
-                    System.out.println("const_coal started");
-                } else if (!Main.colony_pl.mines_coal_con_cons(coal_result_int)) {
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "You don´t have the necessary materials",
-                            "Error",
-                            JOptionPane.INFORMATION_MESSAGE
-                    );
+                String coal_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?\n(1000 money per building)");
+                if (coal_result_str != null) {
+                    int coal_result_int = Integer.parseInt(coal_result_str);
+                    if (Main.colony_pl.mines_coal_con_cons(coal_result_int)) {
+                        Game_E st = new Game_E(Main.current_t, 80, () -> Main.colony_pl.mines_coal_con(coal_result_int), "const_coal");
+                        EventsHandleing.events.add(st);
+                        System.out.println("const_coal started");
+                    } else if (!Main.colony_pl.mines_coal_con_cons(coal_result_int)) {
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "You don´t have the necessary materials",
+                                "Error",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                    }
                 }
             }
         }

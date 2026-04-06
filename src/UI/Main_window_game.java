@@ -14,6 +14,8 @@ import java.awt.event.ActionListener;
 public class Main_window_game extends JFrame implements ActionListener {
     JButton pass_time10;
     JButton production;
+    JButton rocket;
+    JButton research;
 
     static JLabel deul;
     static JLabel ura_238l;
@@ -23,7 +25,7 @@ public class Main_window_game extends JFrame implements ActionListener {
     static JLabel money;
     static JLabel staying;
     static JLabel coal;
-    static JLabel energy;
+    static JLabel research_points;
 
     private static JLabel deupl = new JLabel();
     private static JLabel ura_238pl = new JLabel();
@@ -39,7 +41,6 @@ public class Main_window_game extends JFrame implements ActionListener {
         tabbedPane.setBounds(700, 100, 200, 400);
         tabbedPane.addTab("Tab 1", tab1);
         tabbedPane.addTab("Tab 2", tab2);
-        this.add(tabbedPane);
 
         pass_time10 = new JButton("Pass Time +10");
         pass_time10.setBounds(100, 50, 150, 35);
@@ -50,6 +51,16 @@ public class Main_window_game extends JFrame implements ActionListener {
         production.setBounds(100, 600, 300, 35);
         production.addActionListener(this);
         this.add(production);
+
+        rocket = new JButton("Make a rocket");
+        rocket.setBounds(600, 600, 150, 35);
+        rocket.addActionListener(this);
+        this.add(rocket);
+
+        research = new JButton("Research tab");
+        research.setBounds(650, 200, 150, 35);
+        research.addActionListener(this);
+        this.add(research);
 
         deul = new JLabel();
         deul.setText("Deuterium: " + Main.colony_pl.get_deu());
@@ -76,11 +87,6 @@ public class Main_window_game extends JFrame implements ActionListener {
         coal.setBounds(500, 340, 300, 35);
         this.add(coal);
 
-        energy = new JLabel();
-        energy.setText("Energy: " + Main.colony_pl.energy);
-        energy.setBounds(500, 380, 300, 35);
-        this.add(energy);
-
         deupl.setBounds(150, 200, 300, 35);
         this.add(deupl);
 
@@ -99,6 +105,11 @@ public class Main_window_game extends JFrame implements ActionListener {
         staying.setText("Staying Planet: " + Main.colony_pl.stay());
         staying.setBounds(500, 355, 300, 35);
         this.add(staying);
+
+        research_points = new JLabel();
+        research_points.setText("Research points: " + Main.colony_pl.research_points);
+        research_points.setBounds(500, 400, 300, 35);
+        this.add(research_points);
 
         for (Planet p: Star_System.solar_system().getPlanetList()) {
             star_system.add(new DefaultMutableTreeNode(p.get_name()));
@@ -146,8 +157,12 @@ public class Main_window_game extends JFrame implements ActionListener {
         if (e.getSource()==pass_time10) {
             Main.passtime10();
 
-        } else if (e.getSource()==production){
+        } else if (e.getSource()==production) {
             new Production_window();
+        } else if (e.getSource()==rocket) {
+            new Rocket_window();
+        } else if (e.getSource()==research) {
+            new Research_window();
         }
     }
     public static void update_passtime() {
@@ -158,5 +173,6 @@ public class Main_window_game extends JFrame implements ActionListener {
         ura_238pl.setText("Uranium-238: " + Main.colony_pl.staying_planet.get_ura238p());
         money.setText("Money: " + Main.colony_pl.get_money());
         fuel.setText("Fuel:" + Main.colony_pl.get_fuel());
+        research_points.setText("Research points: " + Main.colony_pl.research_points);
     }
 }

@@ -7,8 +7,10 @@ public class Planet {
     public int deup;
     public int ura_238p;
     public int poppl;
+    public int x;
+    public int y;
 
-    public Planet(String name, int deupt, int ura_238pt, int pop) {
+    public Planet(String name, int deupt, int ura_238pt, int pop, double x, double y) {
         Random rand = new Random();
 
         this.name_planet = name;
@@ -31,10 +33,23 @@ public class Planet {
     public int get_ura238p() {
         return ura_238p;
     }
+
     public void deup_mine(int mined) {
         deup -= mined;
     }
+
     public void ura_238p_mine(int mined) {
         ura_238p -= mined;
+    }
+
+    public double distance(Planet thi, Planet other) {
+        double dx = thi.x - other.x;
+        double dy = thi.y - other.y;
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    @Override
+    public String toString() {
+        return name_planet;
     }
 }
