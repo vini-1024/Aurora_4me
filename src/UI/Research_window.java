@@ -2,6 +2,7 @@ package UI;
 
 import Engine.EventsHandleing;
 import Engine.Game_E;
+import Game.Colony;
 import Game.Research_lab;
 import Game.Techs;
 import Game.Main;
@@ -12,12 +13,13 @@ import java.awt.event.ActionListener;
 import java.util.List;
 
 public class Research_window extends JFrame implements ActionListener {
+    private Colony sta_colony;
     public static JComboBox<Techs> researchedNot;
     JButton research;
     JLabel desc;
     JLabel tech_cost;
 
-    Research_window() {
+    Research_window(Colony sta_colony) {
         List<Techs> NotDone = Techs.getNoDone();
         researchedNot = new JComboBox<>();
         for (Techs notdon : NotDone) {
@@ -54,17 +56,27 @@ public class Research_window extends JFrame implements ActionListener {
     }
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource()==research) {
-            //If Eventshandleing.events has Game_E.typ = research then "You already have a research going on"
+        if (e.getSource() == research) {
             Techs sele_tech = (Techs) researchedNot.getSelectedItem();
-            if (Research_lab.research_cons(sele_tech)) {
+
+            boolean alreadyQueued = EventsHandleing.events.stream()
+                    .anyMatch(ev -> ev.type.equals("research"));
+
+            if (alreadyQueued) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "You already have a research going on!",
+                        "Error",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            } else if (Research_lab.research_cons(sele_tech, sta_colony)) {
                 researchedNot.removeItem(sele_tech);
-                Game_E research = new Game_E(Main.current_t, 50, () -> Research_lab.research(sele_tech), "research");
-                EventsHandleing.events.add(research);
+                Game_E researchEvent = new Game_E(Main.current_t, 50, () -> Research_lab.research(sele_tech), "research");
+                EventsHandleing.events.add(researchEvent);
             } else {
                 JOptionPane.showMessageDialog(
                         null,
-                        "You don´t have the necessary materials",
+                        "You don't have the necessary materials",
                         "Error",
                         JOptionPane.INFORMATION_MESSAGE
                 );

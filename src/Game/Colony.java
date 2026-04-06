@@ -8,6 +8,8 @@ import galaxy.Planet;
 import javax.swing.*;
 
 public class Colony {
+    public Main_window_game window;
+    public Production_window prod_window;
     public int mines_deu;
     public int mines_ura;
     public int mines_coal;
@@ -43,21 +45,21 @@ public class Colony {
 
         System.out.println("Successfully mined");
         System.out.println("Colony minerals: \nDeuterium: " + this.deu + "\nUranium-238: " + ura_238);
-        Main_window_game.update_passtime();
+        window.update_passtime();
     }
 
     public void fuel_making() {
         if (ura_235 >= 100 && factory_fuel >= 1) {
             ura_235 -= 100;
             fuel += 200 * factory_fuel;
-            Main_window_game.update_passtime();
+            window.update_passtime();
             System.out.println(fuel);
         }
     }
 
     public void centri_con(int centrifuge_result) {
             centrifuge += centrifuge_result;
-            Production_window.update_Pro();
+            prod_window.update_Pro();
     }
 
     public boolean centri_con_cons(int centrifuge_result) {
@@ -81,18 +83,18 @@ public class Colony {
         this.ura_238 -= lost;
 
         System.out.println("Colony minerals: \nUranium-238: " + this.ura_238 + "\nUranium-235: " + this.ura_235);
-        Main_window_game.update_passtime();
+        window.update_passtime();
     }
 
     public void mines_deu_con(int mines_deu_plus) {
             mines_deu += mines_deu_plus;
-            Production_window.update_Pro();
+            prod_window.update_Pro();
     }
 
     public boolean mines_deu_con_cons(int mines_deu_plus) {
         if (money >= 1000 * mines_deu_plus) {
             money -= 1000 * mines_deu_plus;
-            Main_window_game.update_passtime();
+            window.update_passtime();
             return true;
         } else {
             return false;
@@ -101,13 +103,13 @@ public class Colony {
 
     public void mines_ura_con(int mines_ura_plus) {
             mines_ura += mines_ura_plus;
-            Production_window.update_Pro();
+            prod_window.update_Pro();
     }
 
     public boolean mines_ura_con_cons(int mines_ura_plus) {
         if (money >= 1000 * mines_ura_plus) {
             money -= 1000 * mines_ura_plus;
-            Main_window_game.update_passtime();
+            window.update_passtime();
             return true;
         } else {
             return false;
@@ -116,13 +118,13 @@ public class Colony {
 
     public void mines_coal_con(int mines_coal_plus) {
             mines_coal += mines_coal_plus;
-            Production_window.update_Pro();
+            prod_window.update_Pro();
     }
 
     public boolean mines_coal_con_cons(int mines_coal_plus) {
         if (money >= 1000 * mines_coal_plus) {
             money -= 1000 * mines_coal_plus;
-            Main_window_game.update_passtime();
+            window.update_passtime();
             return true;
         } else {
             return false;
@@ -131,7 +133,7 @@ public class Colony {
 
     public void fuel_fac_con(int fuel_fac_plus) {
             factory_fuel += fuel_fac_plus;
-            Production_window.update_Pro();
+            prod_window.update_Pro();
     }
 
     public boolean fuel_fac_con_cons(int fuel_fac_plus) {
@@ -139,7 +141,7 @@ public class Colony {
             deu -= 3000 * fuel_fac_plus;
             ura_235 -= 500 * fuel_fac_plus;
             money -= 3000 * fuel_fac_plus;
-            Main_window_game.update_passtime();
+            window.update_passtime();
             return true;
         } else {
             return false;
@@ -152,13 +154,13 @@ public class Colony {
 
     public void research_lab_con() {
             research_lab += 1;
-            Production_window.update_Pro();
+            prod_window.update_Pro();
     }
 
     public boolean research_lab_con_cons(int research_lab_plus) {
         if (money >= 3000 * research_lab_plus) {
             money -= 3000 * research_lab_plus;
-            Main_window_game.update_passtime();
+            window.update_passtime();
             return true;
         } else {
             return false;
@@ -171,7 +173,7 @@ public class Colony {
             ura_235 -= 100;
             research_points += research_lab * 20;
             System.out.println(research_points);
-            Main_window_game.update_passtime();
+            window.update_passtime();
         }
     }
 

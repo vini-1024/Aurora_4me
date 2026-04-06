@@ -1,7 +1,6 @@
 package UI;
 
-import Engine.EventsHandleing;
-import Engine.Game_E;
+import Game.Colony;
 import Game.Main;
 import galaxy.Planet;
 import galaxy.Star_System;
@@ -12,23 +11,25 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class Main_window_game extends JFrame implements ActionListener {
+    private Colony sta_colony;
     JButton pass_time10;
     JButton production;
     JButton rocket;
     JButton research;
+    JButton close;
 
-    static JLabel deul;
-    static JLabel ura_238l;
-    static JLabel ura235l;
+    JLabel deul;
+    JLabel ura_238l;
+    JLabel ura235l;
 
-    static JLabel fuel;
-    static JLabel money;
-    static JLabel staying;
-    static JLabel coal;
-    static JLabel research_points;
+    JLabel fuel;
+    JLabel money;
+    JLabel staying;
+    JLabel coal;
+    JLabel research_points;
 
-    private static JLabel deupl = new JLabel();
-    private static JLabel ura_238pl = new JLabel();
+    private JLabel deupl = new JLabel();
+    private JLabel ura_238pl = new JLabel();
     private JLabel poppl = new JLabel();
 
     DefaultMutableTreeNode star_system = new DefaultMutableTreeNode();
@@ -37,7 +38,7 @@ public class Main_window_game extends JFrame implements ActionListener {
     JPanel tab1 = new JPanel();
     JPanel tab2 = new JPanel();
 
-    public Main_window_game() {
+    public Main_window_game(Colony sta_colony) {
         tabbedPane.setBounds(700, 100, 200, 400);
         tabbedPane.addTab("Tab 1", tab1);
         tabbedPane.addTab("Tab 2", tab2);
@@ -62,28 +63,33 @@ public class Main_window_game extends JFrame implements ActionListener {
         research.addActionListener(this);
         this.add(research);
 
+        close = new JButton("Exit the Game");
+        close.setBounds(800, 100, 200, 35);
+        close.addActionListener(this);
+        this.add(close);
+
         deul = new JLabel();
-        deul.setText("Deuterium: " + Main.colony_pl.get_deu());
+        deul.setText("Deuterium: " + sta_colony.get_deu());
         deul.setBounds(500, 100, 300, 35);
         this.add(deul);
 
         ura_238l = new JLabel();
-        ura_238l.setText("Uranium-238: " + Main.colony_pl.get_ura_238());
+        ura_238l.setText("Uranium-238: " + sta_colony.get_ura_238());
         ura_238l.setBounds(500, 135, 300, 35);
         this.add(ura_238l);
 
         ura235l = new JLabel();
-        ura235l.setText("Uranium-235: " + Main.colony_pl.get_ura_235());
+        ura235l.setText("Uranium-235: " + sta_colony.get_ura_235());
         ura235l.setBounds(500, 170, 300, 35);
         this.add(ura235l);
 
         fuel = new JLabel();
-        fuel.setText("Fuel: " + Main.colony_pl.fuel);
+        fuel.setText("Fuel: " + sta_colony.fuel);
         fuel.setBounds(500, 310, 300, 35);
         this.add(fuel);
 
         coal = new JLabel();
-        coal.setText("Coal: " + Main.colony_pl.coal);
+        coal.setText("Coal: " + sta_colony.coal);
         coal.setBounds(500, 340, 300, 35);
         this.add(coal);
 
@@ -97,17 +103,17 @@ public class Main_window_game extends JFrame implements ActionListener {
         this.add(poppl);
 
         money = new JLabel();
-        money.setText("Money: " + Main.colony_pl.get_money());
+        money.setText("Money: " + sta_colony.get_money());
         money.setBounds(500, 325, 300, 35);
         this.add(money);
 
         staying = new JLabel();
-        staying.setText("Staying Planet: " + Main.colony_pl.stay());
+        staying.setText("Staying Planet: " + sta_colony.stay());
         staying.setBounds(500, 355, 300, 35);
         this.add(staying);
 
         research_points = new JLabel();
-        research_points.setText("Research points: " + Main.colony_pl.research_points);
+        research_points.setText("Research points: " + sta_colony.research_points);
         research_points.setBounds(500, 400, 300, 35);
         this.add(research_points);
 
@@ -146,7 +152,9 @@ public class Main_window_game extends JFrame implements ActionListener {
         this.add(tree);
 
         this.add(scrollPane);
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.sta_colony = sta_colony;
+        this.setTitle(sta_colony.stay());
+        this.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         this.setLayout(null);
         this.setSize(1000, 700);
         this.setVisible(true);
@@ -155,24 +163,26 @@ public class Main_window_game extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource()==pass_time10) {
-            Main.passtime10();
+            Main.passtime10(sta_colony);
 
         } else if (e.getSource()==production) {
-            new Production_window();
+            new Production_window(sta_colony);
         } else if (e.getSource()==rocket) {
             new Rocket_window();
         } else if (e.getSource()==research) {
-            new Research_window();
+            new Research_window(sta_colony);
+        } else if (e.getSource()==close) {
+            this.dispose();
         }
     }
-    public static void update_passtime() {
-        deul.setText("Deuterium: " + Main.colony_pl.get_deu());
-        ura_238l.setText("Uranium-238: " + Main.colony_pl.get_ura_238());
-        ura235l.setText("Uranium-235: " + Main.colony_pl.get_ura_235());
-        deupl.setText("Deuterium: " + Main.colony_pl.staying_planet.get_deup());
-        ura_238pl.setText("Uranium-238: " + Main.colony_pl.staying_planet.get_ura238p());
-        money.setText("Money: " + Main.colony_pl.get_money());
-        fuel.setText("Fuel:" + Main.colony_pl.get_fuel());
-        research_points.setText("Research points: " + Main.colony_pl.research_points);
+    public void update_passtime() {
+        deul.setText("Deuterium: " + sta_colony.get_deu());
+        ura_238l.setText("Uranium-238: " + sta_colony.get_ura_238());
+        ura235l.setText("Uranium-235: " + sta_colony.get_ura_235());
+        deupl.setText("Deuterium: " + sta_colony.staying_planet.get_deup());
+        ura_238pl.setText("Uranium-238: " + sta_colony.staying_planet.get_ura238p());
+        money.setText("Money: " + sta_colony.get_money());
+        fuel.setText("Fuel:" + sta_colony.get_fuel());
+        research_points.setText("Research points: " + sta_colony.research_points);
     }
 }

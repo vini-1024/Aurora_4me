@@ -2,52 +2,53 @@ package UI;
 
 import Engine.EventsHandleing;
 import Engine.Game_E;
+import Game.Colony;
 import Game.Main;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.MissingFormatArgumentException;
 
 public class Production_window extends JFrame implements ActionListener {
+    private Colony sta_colony;
 
-    static JLabel my_mines_deu;
-    static JLabel my_mines_ura;
-    static JLabel fuel_fac;
-    static JLabel centri;
-    static JLabel my_mines_coal;
+    JLabel my_mines_deu;
+    JLabel my_mines_ura;
+    JLabel fuel_fac;
+    JLabel centri;
+    JLabel my_mines_coal;
 
-    static JButton centrifuge;
-    static JButton centri_const;
-    static JButton deu_const;
-    static JButton ura_const;
-    static JButton fuel_const;
-    static JButton coal_const;
+    JButton centrifuge;
+    JButton centri_const;
+    JButton deu_const;
+    JButton ura_const;
+    JButton fuel_const;
+    JButton coal_const;
 
-    Production_window() {
+    Production_window(Colony sta_colony) {
 
         my_mines_deu = new JLabel();
-        my_mines_deu.setText("Deuterium mines: " + Main.colony_pl.get_Mines_deu());
+        my_mines_deu.setText("Deuterium mines: " + sta_colony.get_Mines_deu());
         my_mines_deu.setBounds(500, 240, 300, 35);
         this.add(my_mines_deu);
 
         my_mines_ura = new JLabel();
-        my_mines_ura.setText("Uranium mines: " + Main.colony_pl.get_Mines_ura());
+        my_mines_ura.setText("Uranium mines: " + sta_colony.get_Mines_ura());
         my_mines_ura.setBounds(500, 275, 300, 35);
         this.add(my_mines_ura);
 
         fuel_fac = new JLabel();
-        fuel_fac.setText("Fuel factories: " + Main.colony_pl.factory_fuel);
+        fuel_fac.setText("Fuel factories: " + sta_colony.factory_fuel);
         fuel_fac.setBounds(500, 295, 300, 35);
         this.add(fuel_fac);
 
         centri = new JLabel();
-        centri.setText("Centrifuges: " + Main.colony_pl.centrifuge);
+        centri.setText("Centrifuges: " + sta_colony.centrifuge);
         centri.setBounds(500, 200, 300, 35);
         this.add(centri);
 
         my_mines_coal = new JLabel();
-        my_mines_coal.setText("Coal mines: " + Main.colony_pl.mines_coal);
+        my_mines_coal.setText("Coal mines: " + sta_colony.mines_coal);
         my_mines_coal.setBounds(500, 135, 300, 35);
         this.add(my_mines_coal);
 
@@ -81,6 +82,7 @@ public class Production_window extends JFrame implements ActionListener {
         coal_const.addActionListener(this);
         this.add(coal_const);
 
+        this.sta_colony = sta_colony;
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setLayout(null);
         this.setSize(1000, 500);
@@ -100,7 +102,7 @@ public class Production_window extends JFrame implements ActionListener {
             }
 
             if (!alreadyQueued_mine) {
-                Game_E st = new Game_E(Main.current_t, 110, () -> Main.colony_pl.centrifuge_u(), "centrifuge");
+                Game_E st = new Game_E(Main.current_t, 110, () -> sta_colony.centrifuge_u(), "centrifuge");
                 EventsHandleing.events.add(st);
                 System.out.println("centrifuge started");
             }
@@ -118,13 +120,13 @@ public class Production_window extends JFrame implements ActionListener {
                 if (deu_result_str != null) {
                     int deu_result_int = Integer.parseInt(deu_result_str);
 
-                    if (Main.colony_pl.mines_deu_con_cons(deu_result_int)) {
+                    if (sta_colony.mines_deu_con_cons(deu_result_int)) {
 
-                        Game_E st = new Game_E(Main.current_t, 50, () -> Main.colony_pl.mines_deu_con(deu_result_int), "const_mine_deu");
+                        Game_E st = new Game_E(Main.current_t, 50, () -> sta_colony.mines_deu_con(deu_result_int), "const_mine_deu");
                         EventsHandleing.events.add(st);
                         System.out.println("construction started");
 
-                    } else if (!Main.colony_pl.mines_deu_con_cons(deu_result_int)) {
+                    } else if (!sta_colony.mines_deu_con_cons(deu_result_int)) {
 
                         JOptionPane.showMessageDialog(
                                 null,
@@ -148,11 +150,11 @@ public class Production_window extends JFrame implements ActionListener {
                 String ura_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?\n(1000 money per building)");
                 if (ura_result_str != null) {
                     int ura_result_int = Integer.parseInt(ura_result_str);
-                    if (Main.colony_pl.mines_ura_con_cons(ura_result_int)) {
-                        Game_E st = new Game_E(Main.current_t, 50, () -> Main.colony_pl.mines_ura_con(ura_result_int), "const_mine_ura");
+                    if (sta_colony.mines_ura_con_cons(ura_result_int)) {
+                        Game_E st = new Game_E(Main.current_t, 50, () -> sta_colony.mines_ura_con(ura_result_int), "const_mine_ura");
                         EventsHandleing.events.add(st);
                         System.out.println("construction started");
-                    } else if (!Main.colony_pl.mines_ura_con_cons(ura_result_int)) {
+                    } else if (!sta_colony.mines_ura_con_cons(ura_result_int)) {
                         JOptionPane.showMessageDialog(
                                 null,
                                 "You don´t have the necessary materials",
@@ -175,12 +177,12 @@ public class Production_window extends JFrame implements ActionListener {
                 if (centri_result_str != null) {
                     int centri_result_int = Integer.parseInt(centri_result_str);
 
-                    if (Main.colony_pl.centri_con_cons(centri_result_int)) {
-                        Game_E st = new Game_E(Main.current_t, 80, () -> Main.colony_pl.centri_con(centri_result_int), "const_centri");
+                    if (sta_colony.centri_con_cons(centri_result_int)) {
+                        Game_E st = new Game_E(Main.current_t, 80, () -> sta_colony.centri_con(centri_result_int), "const_centri");
                         EventsHandleing.events.add(st);
                         System.out.println("const_centri started");
 
-                    } else if (!Main.colony_pl.centri_con_cons(centri_result_int)) {
+                    } else if (!sta_colony.centri_con_cons(centri_result_int)) {
                         JOptionPane.showMessageDialog(
                                 null,
                                 "You don´t have the necessary materials",
@@ -202,9 +204,9 @@ public class Production_window extends JFrame implements ActionListener {
                 String fuel_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?\n(3000 deuterium, 3000 money and 500 uranium-235 per building)");
                 if (fuel_result_str != null) {
                     int fuel_result_int = Integer.parseInt(fuel_result_str);
-                    if (Main.colony_pl.fuel_fac_con_cons(fuel_result_int)) {
-                        Game_E st = new Game_E(Main.current_t, 140, () -> Main.colony_pl.fuel_fac_con(fuel_result_int), "const_fuel");
-                    } else if (!Main.colony_pl.fuel_fac_con_cons(fuel_result_int)) {
+                    if (sta_colony.fuel_fac_con_cons(fuel_result_int)) {
+                        Game_E st = new Game_E(Main.current_t, 140, () -> sta_colony.fuel_fac_con(fuel_result_int), "const_fuel");
+                    } else if (!sta_colony.fuel_fac_con_cons(fuel_result_int)) {
                         JOptionPane.showMessageDialog(
                                 null,
                                 "You don´t have the necessary materials",
@@ -227,11 +229,11 @@ public class Production_window extends JFrame implements ActionListener {
                 String coal_result_str = JOptionPane.showInputDialog(null, "How many do you want to Construct?\n(1000 money per building)");
                 if (coal_result_str != null) {
                     int coal_result_int = Integer.parseInt(coal_result_str);
-                    if (Main.colony_pl.mines_coal_con_cons(coal_result_int)) {
-                        Game_E st = new Game_E(Main.current_t, 80, () -> Main.colony_pl.mines_coal_con(coal_result_int), "const_coal");
+                    if (sta_colony.mines_coal_con_cons(coal_result_int)) {
+                        Game_E st = new Game_E(Main.current_t, 80, () -> sta_colony.mines_coal_con(coal_result_int), "const_coal");
                         EventsHandleing.events.add(st);
                         System.out.println("const_coal started");
-                    } else if (!Main.colony_pl.mines_coal_con_cons(coal_result_int)) {
+                    } else if (!sta_colony.mines_coal_con_cons(coal_result_int)) {
                         JOptionPane.showMessageDialog(
                                 null,
                                 "You don´t have the necessary materials",
@@ -243,10 +245,10 @@ public class Production_window extends JFrame implements ActionListener {
             }
         }
     }
-    public static void update_Pro() {
-        my_mines_ura.setText("Uranium mines: " + Main.colony_pl.get_Mines_ura());
-        my_mines_deu.setText("Deuterium mines: " + Main.colony_pl.get_Mines_deu());
-        fuel_fac.setText("Fuel factories: " + Main.colony_pl.factory_fuel);
-        centri.setText("Centrifuges: " + Main.colony_pl.centrifuge);
+    public void update_Pro() {
+        my_mines_ura.setText("Uranium mines: " + sta_colony.get_Mines_ura());
+        my_mines_deu.setText("Deuterium mines: " + sta_colony.get_Mines_deu());
+        fuel_fac.setText("Fuel factories: " + sta_colony.factory_fuel);
+        centri.setText("Centrifuges: " + sta_colony.centrifuge);
     }
 }

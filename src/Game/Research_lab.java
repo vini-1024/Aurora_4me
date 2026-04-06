@@ -7,10 +7,10 @@ public class Research_lab {
     public static void research(Techs sele) {
             sele.researched = true;
     }
-    public static boolean research_cons(Techs sele) {
-        if (sele != null && Main.colony_pl.research_points >= sele.cost) {
-            Main.colony_pl.research_points -= sele.cost;
-            Main_window_game.update_passtime();
+    public static boolean research_cons(Techs sele, Colony sta_colony) {
+        if (sele != null && sta_colony.research_points >= sele.cost) {
+            sta_colony.research_points -= sele.cost;
+            sta_colony.window.update_passtime();
             return true;
         } else {
             return false;
