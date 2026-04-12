@@ -153,7 +153,7 @@ public class Main_window_game extends JFrame implements ActionListener {
 
         this.add(scrollPane);
         this.sta_colony = sta_colony;
-        this.setTitle(sta_colony.stay());
+        this.setTitle(sta_colony.stay() + " || Population: " + sta_colony.staying_planet.poppl);
         this.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         this.setLayout(null);
         this.setSize(1000, 700);
@@ -168,11 +168,11 @@ public class Main_window_game extends JFrame implements ActionListener {
         } else if (e.getSource()==production) {
             new Production_window(sta_colony);
         } else if (e.getSource()==rocket) {
-            new Rocket_window();
+            new Rocket_window(sta_colony);
         } else if (e.getSource()==research) {
             new Research_window(sta_colony);
         } else if (e.getSource()==close) {
-            this.dispose();
+            dispose();
         }
     }
     public void update_passtime() {

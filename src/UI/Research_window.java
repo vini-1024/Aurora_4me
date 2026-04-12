@@ -49,6 +49,7 @@ public class Research_window extends JFrame implements ActionListener {
             }
         });
 
+        this.sta_colony = sta_colony;
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setLayout(null);
         this.setSize(1000, 500);
@@ -71,7 +72,7 @@ public class Research_window extends JFrame implements ActionListener {
                 );
             } else if (Research_lab.research_cons(sele_tech, sta_colony)) {
                 researchedNot.removeItem(sele_tech);
-                Game_E researchEvent = new Game_E(Main.current_t, 50, () -> Research_lab.research(sele_tech), "research");
+                Game_E researchEvent = new Game_E(Main.current_t, sele_tech.delay, () -> Research_lab.research(sele_tech), "research");
                 EventsHandleing.events.add(researchEvent);
             } else {
                 JOptionPane.showMessageDialog(

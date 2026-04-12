@@ -21,10 +21,11 @@ public class Main {
     }
 
     public static void createColony(Planet planet, int mine_deu, int mine_ura, int mine_coal, int centri_ini, int money) {
-        Colony colony = new Colony(1000, 1000, planet, 1000, 100, 10000);
+        Colony colony = new Colony(mine_deu, mine_ura, planet, mine_coal, centri_ini, money);
         Main_window_game window = new Main_window_game(colony);
         colony.window = window;
         colonies.add(colony);
+        window.setVisible(true);
     }
 
     public static void passtime10(Colony sta_colony) {
